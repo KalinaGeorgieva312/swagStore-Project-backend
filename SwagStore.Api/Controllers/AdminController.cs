@@ -229,6 +229,43 @@ namespace SwagStore.Api.Controllers
             }
         }
 
+        [HttpPost("addNewUser")]
+        public IActionResult NewUserAddition([FromBody] NewUser request)
+        {
+            if (request == null) { return BadRequest("Empty request."); }
+
+            string username = request.Username;
+            double balance = request.Balance;
+            string password = request.Password;
+            string isAdmin = request.isAdmin;
+
+            List<User> users = JsonFiles.UserDeserializer();
+
+            bool match = users.Exists(x => x.UserName == username);
+
+            if (!match)
+            {
+                string hash = Authentication.HashPassword(password);
+                bool admin = bool.Parse(isAdmin);
+
+                User newUser = new User()
+                {
+                    UserName = username,
+                    IsAdmin = admin,
+                    Balance = balance,
+                    Hash = hash
+                };
+                users.Add(newUser);
+                JsonFiles.UserSerializer(users);
+
+                return Ok(newUser);
+            }
+            else
+            {
+                return BadRequest("A user with this username already exists!");
+            }
+        }
+
     }
 
     public class ProductRequest
@@ -273,5 +310,12 @@ namespace SwagStore.Api.Controllers
     {
         public string Username { get; set; }
         public string Password { get; set; }
+    }
+    public class NewUser
+    {
+        public string Username { get; set; }
+        public double Balance { get; set; }
+        public string Password { get; set; }
+        public string isAdmin { get; set; }
     }
 }
