@@ -2,21 +2,21 @@
   {
     "Index": "1",
     "Brand": "001",
-    "PriceEuro": 20,
+    "PriceEuro": 23,
     "Type": "T-Shirt",
     "Color": "red"
   },
   {
     "Index": "2",
     "Brand": "002",
-    "PriceEuro": 50,
+    "PriceEuro": 55,
     "Type": "Jeans",
     "Color": "blue"
   },
   {
     "Index": "3",
     "Brand": "003",
-    "PriceEuro": 75,
+    "PriceEuro": 76,
     "Type": "Jacke",
     "Color": "brown"
   },
@@ -25,12 +25,12 @@
     "Brand": "004",
     "PriceEuro": 35,
     "Type": "blouse",
-    "Color": "pink"
+    "Color": "yellow"
   },
   {
     "Index": "5",
     "Brand": "001",
-    "PriceEuro": 54,
+    "PriceEuro": 55,
     "Type": "T-Shirt",
     "Color": "black"
   },
@@ -44,21 +44,21 @@
   {
     "Index": "7",
     "Brand": "002",
-    "PriceEuro": 85,
+    "PriceEuro": 80,
     "Type": "Jacke",
-    "Color": "green"
+    "Color": "orange"
   },
   {
     "Index": "8",
     "Brand": "006",
-    "PriceEuro": 28,
+    "PriceEuro": 26,
     "Type": "blouse",
     "Color": "white"
   },
   {
     "Index": "9",
     "Brand": "003",
-    "PriceEuro": 55,
+    "PriceEuro": 54,
     "Type": "Shirt",
     "Color": "gray"
   },
@@ -79,7 +79,7 @@
   {
     "Index": "12",
     "Brand": "001",
-    "PriceEuro": 48,
+    "PriceEuro": 45,
     "Type": "Hoodie",
     "Color": "orange"
   },
@@ -88,7 +88,7 @@
     "Brand": "008",
     "PriceEuro": 72,
     "Type": "Pants",
-    "Color": "black"
+    "Color": "gray"
   },
   {
     "Index": "14",
@@ -722,9 +722,16 @@
   },
   {
     "Index": "104",
-    "Brand": "008",
-    "PriceEuro": 95,
-    "Type": "Jacket",
+    "Brand": "014",
+    "PriceEuro": 90,
+    "Type": "Sweater",
+    "Color": "green"
+  },
+  {
+    "Index": "105",
+    "Brand": "002",
+    "PriceEuro": 12,
+    "Type": "gloves",
     "Color": "black"
   }
 ]

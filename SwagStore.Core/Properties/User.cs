@@ -11,6 +11,7 @@ namespace swagStore.Business.Properties
     /// </summary>
     public class User
     {
+        public string Id { get; set; }
         /// <summary>
         /// The name of the user
         /// </summary>
