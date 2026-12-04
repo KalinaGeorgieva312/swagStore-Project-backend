@@ -209,13 +209,24 @@ namespace SwagStore.Api.Controllers
         public IActionResult Purchase(ShoppingCartsManager dictionary, string name)
         {
             List<User> users = JsonFiles.UserDeserializer();
-            User currentUser = users.FirstOrDefault(x => x?.UserName == name);
+            
 
             if (dictionary.userShoppingCarts.TryGetValue(name, out List<Product> value))
             {
-                var userBalance = Payment.Pay(value, users, currentUser);
-                value.Clear();
-                return Ok(userBalance);
+                double sum = ShoppingCart.ShoppingCartSum(value);
+                var foundUser = users.FirstOrDefault(x => x?.UserName == name);
+                if (foundUser != null && foundUser.Balance > 0 && foundUser.Balance >= sum)
+                {
+                    foundUser.Balance -= sum;
+                    JsonFiles.UserSerializer(users);
+                    value.Clear();
+
+                    return Ok(foundUser.Balance);
+                }
+                else
+                {
+                    return BadRequest("Not enough balance.");
+                }
             }
             else
             {

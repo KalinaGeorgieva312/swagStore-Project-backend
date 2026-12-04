@@ -2,7 +2,7 @@
   {
     "Index": "1",
     "Brand": "001",
-    "PriceEuro": 23,
+    "PriceEuro": 22,
     "Type": "T-Shirt",
     "Color": "red"
   },
@@ -726,12 +726,5 @@
     "PriceEuro": 90,
     "Type": "Sweater",
     "Color": "green"
-  },
-  {
-    "Index": "105",
-    "Brand": "002",
-    "PriceEuro": 12,
-    "Type": "gloves",
-    "Color": "black"
   }
 ]
