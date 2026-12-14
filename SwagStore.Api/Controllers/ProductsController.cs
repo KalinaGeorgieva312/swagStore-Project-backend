@@ -4,9 +4,11 @@ using swagStore.Business.Properties;
 using SwagStore.Api.Services;
 using SwagStore.Core;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.IO;
+using System.Xml.Linq;
 
 namespace SwagStore.Api.Controllers
 {
@@ -233,6 +235,24 @@ namespace SwagStore.Api.Controllers
                 return NotFound("Missing or empty shopping cart.");
             }
         }
+
+    [HttpPost("removeProduct")]
+        public IActionResult RemoveItem([FromBody] Remove request)
+        {
+            string name = request.Name;
+            Product item = request.Item;
+            if (_manager.userShoppingCarts.TryGetValue(name, out List<Product> value))
+            {
+                var foundItem = value.FirstOrDefault(x => x.Index == item.Index);
+                value.Remove(foundItem);
+
+                return Ok(value);
+            }
+            else
+            {
+                return NotFound("Produkt war nicht gefunden.");
+            }
+        }
     }
 
     public class ShopRequest
@@ -240,6 +260,12 @@ namespace SwagStore.Api.Controllers
         public List<Product> Items { get; set; } = [];
 
 
+        public string? Name { get; set; }
+    }
+
+    public class Remove
+    {
+        public Product Item { get; set; }
         public string? Name { get; set; }
     }
 
