@@ -1,11 +1,6 @@
 ﻿using swagStore.Business.Properties;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace swagStore.Business
 {
@@ -43,13 +38,19 @@ namespace swagStore.Business
         public static string HashPassword(string password) //method to hash a password
         {
             byte[] b = Encoding.UTF8.GetBytes(password);
-            byte[] pw = SHA3_512.Create().ComputeHash(b);
+            byte[] pw;
+#if windows11
+            pw = SHA3_512.Create().ComputeHash(b);  
+#else
+            throw new PlatformNotSupportedException("SHA3-512 is not supported on this platform. Upgrade to Windows 11+ or OpenSSL 1.1.1+");
+#endif
 
             StringBuilder sb = new StringBuilder();
             foreach (byte b1 in pw)
                 sb.Append(b1.ToString("X2"));
 
             string hash = sb.ToString();
+
 
             return hash;
         }

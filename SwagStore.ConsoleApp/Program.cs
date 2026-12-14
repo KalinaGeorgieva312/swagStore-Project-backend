@@ -14,13 +14,13 @@ brandsList.Add(new Brands { Id = "017", Brand = "Marrow" });
 brandsList.Add(new Brands { Id = "018", Brand = "Sunderline" });
 brandsList.Add(new Brands { Id = "019", Brand = "Kourb" });
 
-string name = "BrandsList.json";
+string name = @"..\..\..\..\SwagStore.API\BrandsList.json";
 string jsonS = JsonSerializer.Serialize(brandsList, new JsonSerializerOptions() { WriteIndented = true });
 File.WriteAllText(name, jsonS);
 
 BrandGrouping.UpdateProducts();
 
-string usersFileName = "UsersList.json";
+string usersFileName = @"..\..\..\..\SwagStore.API\UsersList.json";
 string jsonUsersString = File.ReadAllText(usersFileName);
 List<User?> users = JsonSerializer.Deserialize<List<User?>>(jsonUsersString) ??
     throw new Exception("User List ist leer.");
