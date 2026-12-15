@@ -255,6 +255,24 @@ namespace SwagStore.Api.Controllers
                 return NotFound("Produkt war nicht gefunden.");
             }
         }
+
+        [HttpDelete("removeByIndex")]
+        public IActionResult RemoveAllSameIndex([FromBody] Remove request)
+        {
+            string name = request.Name;
+            Product item = request.Item;
+
+            if (_manager.userShoppingCarts.TryGetValue(name, out List<Product> value))
+            {
+                value.RemoveAll(x => x.Index == item.Index);
+
+                return Ok(value);
+            }
+            else
+            {
+                return NotFound("Produkt war nicht gefunden.");
+            }
+        }
     }
 
     public class ShopRequest
