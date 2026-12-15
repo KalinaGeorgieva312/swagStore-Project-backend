@@ -172,6 +172,8 @@ namespace SwagStore.Api.Controllers
                 if (_manager.userShoppingCarts.TryGetValue(names, out var existingCart))
                 {
                     existingCart.AddRange(request.Items);
+
+                    return Ok(existingCart);
                 }
             }
 
@@ -181,7 +183,7 @@ namespace SwagStore.Api.Controllers
         [HttpGet("{name}")]
         public IActionResult EachUserCart(ShoppingCartsManager dictionary, string name)
         {
-            if (dictionary.userShoppingCarts.TryGetValue(name, out List<Product> value))
+            if (_manager.userShoppingCarts.TryGetValue(name, out List<Product> value))
             {
                 return Ok(value);
             }
